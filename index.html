@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gerenciador de Tarefas</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f4f4f9;
+        }
+        h1 {
+            color: #333;
+            text-align: center;
+        }
+        #task-form {
+            display: flex;
+            margin-bottom: 20px;
+        }
+        #task-input {
+            flex: 1;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+        button {
+            padding: 10px 15px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin-left: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        #task-list {
+            list-style-type: none;
+            padding: 0;
+        }
+        #task-list li {
+            background-color: white;
+            margin: 5px 0;
+            padding: 10px;
+            border-radius: 4px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .delete-btn {
+            background-color: #f44336;
+        }
+        .delete-btn:hover {
+            background-color: #d32f2f;
+        }
+    </style>
+</head>
+<body>
+    <h1>Gerenciador de Tarefas</h1>
+
+    <!-- Formulário para adicionar tarefas -->
+    <form id="task-form">
+        <input type="text" id="task-input" placeholder="Digite uma nova tarefa..." required>
+        <button type="submit">Adicionar</button>
+    </form>
+
+    <!-- Lista de tarefas -->
+    <ul id="task-list"></ul>
+
+    <script>
+        // Função para adicionar uma tarefa
+        document.getElementById('task-form').addEventListener('submit', function(e) {
+            e.preventDefault(); // Evita recarregar a página
+            const taskInput = document.getElementById('task-input');
+            const taskText = taskInput.value.trim();
+
+            if (taskText) {
+                addTask(taskText);
+                taskInput.value = ''; // Limpa o campo
+            }
+        });
+
+        // Função para criar uma nova tarefa na lista
+        function addTask(text) {
+            const taskList = document.getElementById('task-list');
+            const li = document.createElement('li');
+
+            li.innerHTML = `
+                <span>${text}</span>
+                <button class="delete-btn" onclick="removeTask(this)">Excluir</button>
+            `;
+
+            taskList.appendChild(li);
+        }
+
+        // Função para remover uma tarefa
+        function removeTask(button) {
+            const li = button.parentElement;
+            li.remove();
+        }
+    </script>
+</body>
+</html>
